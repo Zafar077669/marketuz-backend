@@ -2,18 +2,26 @@
 __pycache__/
 *.pyc
 *.pyo
+*.pyd
 
 # Virtual environment
 venv/
 .env
+.env.*
 
-# Database
+# Django
 db.sqlite3
-
-# Media & static
 media/
 staticfiles/
 
 # OS
 .DS_Store
 Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
