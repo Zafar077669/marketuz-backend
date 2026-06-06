@@ -1,242 +1,278 @@
-# 🚀 MARKETUZ BACKEND — Production‑Ready E‑commerce REST API
+# MarketUz Backend
 
-![Django](https://img.shields.io/badge/Django-5.x-darkgreen)
-![DRF](https://img.shields.io/badge/Django%20REST%20Framework-API-red)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Production-blue)
-![Gunicorn](https://img.shields.io/badge/Gunicorn-WSGI-green)
-![Nginx](https://img.shields.io/badge/Nginx-Reverse%20Proxy-brightgreen)
+Scalable e-commerce backend platform built with Django, Django REST Framework, and PostgreSQL.
 
-**MarketUz Backend** — bu real production serverda ishlayotgan, **API‑first** yondashuv asosida qurilgan professional **e‑commerce backend**.
-
-Frontend’dan mustaqil, real biznes oqimlari (Product → Cart → Order) asosida ishlab chiqilgan.
-
-🔗 **Live API:** [http://159.223.18.164/api/products/](http://159.223.18.164/api/products/)
+MarketUz Backend is designed as an API-first e-commerce system that provides product management, shopping cart functionality, order processing, authentication, and business workflows through a modular REST API architecture.
 
 ---
 
-## 📌 Loyihaning Maqsadi
+## Overview
 
-* Real e‑commerce backend yaratish
-* Frontendga to‘liq tayyor REST API
-* Production‑ready deployment
-* Katta loyihalar uchun to‘g‘ri arxitektura
+The project simulates the core backend infrastructure of a modern online marketplace.
 
----
+Main objectives:
 
-## 🧠 Texnologiyalar
+- Product Catalog Management
+- User Authentication
+- Shopping Cart Operations
+- Order Processing
+- REST API Architecture
+- Scalable Application Design
 
-* **Python 3.12**
-* **Django 5.x**
-* **Django REST Framework**
-* **JWT Authentication (SimpleJWT)**
-* **PostgreSQL (Production)**
-* **Gunicorn (WSGI)**
-* **Nginx (Reverse Proxy)**
-* **systemd (Service Manager)**
+The system is structured to support future web applications, mobile applications, and third-party integrations.
 
 ---
 
-## 📂 Project Structure
+## Technology Stack
+
+| Layer | Technology |
+|---------|------------|
+| Language | Python 3 |
+| Backend | Django |
+| API | Django REST Framework |
+| Authentication | JWT (SimpleJWT) |
+| Database | PostgreSQL |
+| Application Server | Gunicorn |
+| Reverse Proxy | Nginx |
+| Environment Management | python-decouple |
+| Version Control | Git & GitHub |
+
+---
+
+## Architecture
 
 ```text
 marketuz_backend/
-├── cart/          # Cart & CartItem logic
-├── products/      # Product catalog
-├── orders/        # Order & checkout system
-├── users/         # Custom User + Auth
-├── core/          # Common utilities
-├── config/        # Settings & URLs
-├── media/         # Product images
-├── static/        # Static files
+
+├── users/
+│   └── Authentication & User Management
+│
+├── products/
+│   └── Product Catalog
+│
+├── cart/
+│   └── Cart & CartItem Management
+│
+├── orders/
+│   └── Order Processing
+│
+├── core/
+│   └── Shared Utilities
+│
+├── config/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+│   └── asgi.py
+│
+├── media/
+├── static/
 ├── manage.py
-├── requirements.txt
-└── .env
-```
-
-✔️ Modular architecture
-✔️ Business logic app‑based ajratilgan
-✔️ Scalable va maintainable
-
----
-
-## 🔐 Authentication & Security
-
-* **JWT Authentication** (Access + Refresh)
-* **Custom User Model** (email orqali login)
-* Password hashing
-* Token‑based authorization
-
-```python
-AUTH_USER_MODEL = 'users.User'
-```
-
-✔️ Frontend uchun tayyor
-✔️ Secure API access
-
----
-
-## 📦 API Endpoints
-
-### 🛍 Products
-
-```http
-GET /api/products/
-```
-
-* Product list
-* Category filter
-* Active products
-
-**Response:**
-
-```json
-[
-  {
-    "id": 1,
-    "title": "iPhone 15 Pro 128GB",
-    "price": "14500000.00",
-    "category": "phone",
-    "is_active": true
-  }
-]
+└── requirements.txt
 ```
 
 ---
 
-### 🛒 Cart System
+## Core Features
 
-* Har userga bitta cart
-* CartItem unique (cart + product)
-* Quantity update
-* Remove item
+### User Management
 
-**Flow:**
+- Custom User Model
+- JWT Authentication
+- Access & Refresh Tokens
+- Secure Password Storage
 
-```
+### Product Catalog
+
+- Product Listing
+- Product Details
+- Category Organization
+- Active Product Management
+
+### Shopping Cart
+
+- User-Based Cart System
+- CartItem Management
+- Quantity Updates
+- Product Validation
+
+Business flow:
+
+```text
 User → Cart → CartItem → Product
 ```
 
-✔️ Toza model relations
-✔️ Logical validation
+### Order Processing
 
----
+- Cart to Order Conversion
+- OrderItem Generation
+- Total Price Calculation
+- Checkout Workflow
 
-### 📦 Order & Checkout
+Business flow:
 
-* Cart → Order conversion
-* OrderItem saqlanadi
-* Total price avtomatik hisoblanadi
-* Checkoutdan keyin cart tozalanadi
-
-**Flow:**
-
-```
+```text
 Cart → Checkout → Order → OrderItems
 ```
 
-✔️ Real e‑commerce logic
-✔️ Data consistency
-
 ---
 
-## 🗄 Database
+## API Design
 
-* **Development:** SQLite
-* **Production:** PostgreSQL
+The backend follows RESTful design principles and is intended for integration with:
 
-```env
-DB_NAME=marketuz_db
-DB_USER=marketuz_user
-DB_PASSWORD=********
+- Web Applications
+- Mobile Applications
+- Admin Dashboards
+- Third-Party Services
+
+Example resources:
+
+```text
+/api/products/
+/api/cart/
+/api/orders/
+/api/auth/
 ```
 
-✔️ Migration qilingan
-✔️ Production ready schema
+---
+
+## Database Design
+
+Primary entities:
+
+- User
+- Product
+- Category
+- Cart
+- CartItem
+- Order
+- OrderItem
+
+The schema is designed around relational consistency and clear business ownership between entities.
 
 ---
 
-## ⚙️ Environment Configuration
+## Security
 
-`.env` fayl orqali boshqariladi:
+Implemented security measures include:
+
+- JWT Authentication
+- Password Hashing
+- Protected Endpoints
+- Environment-Based Configuration
+- Secret Key Isolation
+- Database Credential Separation
+
+Example configuration:
 
 ```env
 DEBUG=False
-SECRET_KEY=********
-ALLOWED_HOSTS=159.223.18.164
-```
 
-✔️ Secure configuration
-✔️ Best practice
+SECRET_KEY=***
+
+DB_NAME=***
+
+DB_USER=***
+
+DB_PASSWORD=***
+```
 
 ---
 
-## ☁️ Deployment (Production)
+## Development Setup
 
-### Server
-
-* **DigitalOcean Droplet**
-* **Ubuntu 24.04 LTS**
-
-### Gunicorn
-
-* WSGI server
-* 2 workers
-* systemd orqali boshqariladi
-
-```ini
-ExecStart=gunicorn --workers 2 --bind 127.0.0.1:8001 config.wsgi:application
-```
-
-### Nginx
-
-* Reverse proxy
-* Static & media support
-* Port expose qilinmagan
-
-✔️ Auto‑restart
-✔️ Server rebootdan keyin ham ishlaydi
-
----
-
-## ✅ Live Status
-
-* ✅ Serverda ishlayapti
-* ✅ API public
-* ✅ Postman va curl bilan test qilingan
+Clone repository:
 
 ```bash
-curl http://127.0.0.1:8001/api/products/
+git clone https://github.com/Zafar077669/marketuz-backend.git
+
+cd marketuz-backend
+```
+
+Create virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate environment:
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Apply migrations:
+
+```bash
+python manage.py migrate
+```
+
+Create administrator:
+
+```bash
+python manage.py createsuperuser
+```
+
+Run development server:
+
+```bash
+python manage.py runserver
 ```
 
 ---
 
-## 🎯 Kuchli Tomonlari
+## Engineering Principles
 
-🔥 **Backend Developer uchun katta ustunliklar:**
+The project was developed with emphasis on:
 
-* API‑first mindset
-* Real production deployment
-* Real e‑commerce business logic
-* Linux, Nginx, Gunicorn tajribasi
-* Middle+ darajadagi loyiha
+- Modular Architecture
+- Separation of Concerns
+- Reusable Components
+- API-First Design
+- Maintainable Code Structure
+- Business-Oriented Data Modeling
 
 ---
 
-## 🧑‍💻 Author
+## Use Cases
+
+- E-commerce Platforms
+- Online Marketplaces
+- Startup MVP Backends
+- Mobile Commerce APIs
+- Educational Backend Projects
+- Portfolio Demonstrations
+
+---
+
+## Project Status
+
+Implemented modules include:
+
+- Authentication System
+- Product Management
+- Cart Management
+- Order Management
+- PostgreSQL Integration
+- JWT Authorization
+- Nginx & Gunicorn Configuration
+
+The architecture allows future expansion with payment systems, inventory management, notifications, analytics, and recommendation services.
+
+---
+
+## Author
 
 **Zafar Sharipov**
-Backend Developer (Django / DRF)
 
----
+Python Backend Developer
 
-## ⭐ Xulosa
-
-Agar sen:
-
-* real backend loyiha qidirayotgan bo‘lsang
-* production serverda ishlashni ko‘rsatmoqchi bo‘lsang
-* Middle+ darajani isbotlamoqchi bo‘lsang
-
-👉 **MarketUz Backend — aynan shunday loyiha.**
-
-⭐ Repo’ga star bosishni unutmang!
+GitHub:
+https://github.com/Zafar077669
